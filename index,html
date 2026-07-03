@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometri Lanjut - Hans</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Dark premium background for pro engineers feel */
+        }
+        h1, h2, h3, h4, h5, .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .transition-all-300 {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Premium Navbar -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white tracking-tight">Algonova Pro-Learning</h1>
+                    <p class="text-xs text-indigo-400 font-medium -mt-1">Level: Expert Trigonometry</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex flex-col items-end">
+                    <span class="text-sm font-semibold text-slate-200">Hans</span>
+                    <span class="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Sesi Aksif: Trigonometri Lanjut
+                    </span>
+                </div>
+                <div class="w-10 h-10 bg-indigo-950 border border-indigo-500/30 rounded-full flex items-center justify-center text-indigo-300 font-bold">
+                    H
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sidebar Navigation (Responsive) -->
+        <aside class="lg:col-span-3 flex flex-col gap-2 order-2 lg:order-1">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 shadow-lg sticky top-24">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2">Langkah Pelajaran</h3>
+                <nav class="space-y-1">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 bg-indigo-600 text-white">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>Tujuan Belajar</span>
+                    </button>
+                    <button onclick="switchTab('warmup')" id="tab-warmup" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>1. Diagnostic Warm-up</span>
+                    </button>
+                    <button onclick="switchTab('realworld')" id="tab-realworld" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+                        <i data-lucide="cable-car" class="w-4 h-4"></i>
+                        <span>2. Real-World Connect</span>
+                    </button>
+                    <button onclick="switchTab('concept')" id="tab-concept" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>3. Konsep Resiprokal</span>
+                    </button>
+                    <button onclick="switchTab('guided')" id="tab-guided" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+                        <i data-lucide="activity" class="w-4 h-4"></i>
+                        <span>4. Latihan Terbimbing</span>
+                    </button>
+                    <button onclick="switchTab('independent')" id="tab-independent" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-3 transition-all-300 text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>5. Latihan Mandiri & PR</span>
+                    </button>
+                </nav>
+
+                <div class="mt-6 pt-6 border-t border-slate-800">
+                    <div class="bg-indigo-950/40 p-4 rounded-xl border border-indigo-500/20">
+                        <h4 class="text-xs font-bold text-indigo-400 mb-1 flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            Progress Belajar
+                        </h4>
+                        <div class="mt-2 w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                            <div id="sidebar-progress" class="bg-indigo-500 h-1.5 rounded-full transition-all-300" style="width: 15%;"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1.5" id="sidebar-progress-text">15% Selesai</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Lesson Screen Area -->
+        <section class="lg:col-span-9 order-1 lg:order-2">
+            
+            <!-- GOALS TAB -->
+            <div id="content-tujuan" class="tab-content block">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-indigo-950 text-indigo-400 border border-indigo-500/20 rounded-2xl">
+                            <i data-lucide="target" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Target Hari Ini</span>
+                            <h2 class="text-2xl font-bold text-white">Rencana Pembelajaran Hans</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Halo Hans! Hari ini kita akan menjelajahi level lanjut dari Trigonometri. Kamu akan mempelajari perbandingan resiprokal (kebalikan) dan cara membuktikan identitas trigonometri tingkat lanjut untuk persiapan teknik dan arsitektur! 🚀
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
+                            <div class="p-1.5 bg-emerald-950/80 text-emerald-400 rounded-lg mt-0.5 border border-emerald-500/20">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-100 text-sm">Trig Resiprokal</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Menentukan nilai secant (sec), cosecant (csc), dan cotangent (cot) berdasarkan sisi segitiga siku-siku.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
+                            <div class="p-1.5 bg-emerald-950/80 text-emerald-400 rounded-lg mt-0.5 border border-emerald-500/20">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-100 text-sm">Analisis Hubungan</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Menganalisis kaitan antara perbandingan dasar (sin, cos, tan) dengan perbandingan resiprokal.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
+                            <div class="p-1.5 bg-emerald-950/80 text-emerald-400 rounded-lg mt-0.5 border border-emerald-500/20">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-100 text-sm">Bukti Identitas</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Membuktikan kebenaran identitas trigonometri menggunakan Teorema Pythagoras dasar.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-start gap-3">
+                            <div class="p-1.5 bg-emerald-950/80 text-emerald-400 rounded-lg mt-0.5 border border-emerald-500/20">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-100 text-sm">Penyederhanaan Aljabar</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Menyederhanaan ekspresi trigonometri kompleks secara cepat dengan operasi matematika.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/20 flex items-start gap-3">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Halo Hans! Senang sekali bisa bertemu lagi. Hari ini kita akan masuk ke level berikutnya dari Trigonometri. Sebelum kita jauh melangkah, yuk kita cek dulu 'amunisi' dasar kita. Di layar, Kakak sudah siapkan segitiga siku-siku dengan sisi 3, 4, dan 5. Coba Hans tunjukkan seberapa cepat Hans bisa menjawab 4 tantangan ini ya!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="switchTab('warmup')" class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium shadow-md hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            Mulai Diagnostic Warm-up
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAGNOSTIC WARM-UP TAB -->
+            <div id="content-warmup" class="tab-content hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-rose-950/50 text-rose-400 border border-rose-500/20 rounded-2xl">
+                            <i data-lucide="flame" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Bagian 1: Diagnostic Warm-up</span>
+                            <h2 class="text-2xl font-bold text-white">Uji Dasar Trigonometri (10 Menit)</h2>
+                        </div>
+                    </div>
+
+                    <!-- Triangle Visual Workspace -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+                        <div class="md:col-span-5 bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-center">
+                            <h4 class="text-xs font-bold text-slate-400 mb-2 uppercase">Segitiga Siku-Siku Pemanasan</h4>
+                            <!-- Interactive SVG Triangle -->
+                            <svg width="180" height="150" viewBox="0 0 180 150" class="overflow-visible">
+                                <!-- Triangle path -->
+                                <polygon points="30,20 30,120 150,120" fill="none" stroke="#6366f1" stroke-width="4" stroke-linejoin="round" />
+                                <!-- Right-angle indicator -->
+                                <rect x="30" y="110" width="10" height="10" fill="none" stroke="#6366f1" stroke-width="2" />
+                                <!-- Angle A indicator -->
+                                <path d="M 130,120 A 20,20 0 0 0 150,120" fill="none" stroke="#f59e0b" stroke-width="3" />
+                                <!-- Label sisi depan (3) -->
+                                <text x="12" y="75" fill="#f8fafc" font-size="12" font-weight="bold">Depan = 3</text>
+                                <!-- Label sisi samping (4) -->
+                                <text x="75" y="138" fill="#f8fafc" font-size="12" font-weight="bold">Samping = 4</text>
+                                <!-- Label sisi miring (5) -->
+                                <text x="100" y="65" fill="#f8fafc" font-size="12" font-weight="bold" transform="rotate(-38, 100, 65)">Miring = 5</text>
+                                <!-- Label Angle A -->
+                                <text x="120" y="112" fill="#f59e0b" font-size="12" font-weight="bold">Sudut A</text>
+                            </svg>
+                        </div>
+
+                        <div class="md:col-span-7 space-y-4">
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <label class="block text-sm font-semibold text-slate-300 mb-2">Soal 1: Tentukan nilai sin A!</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectWarmup(1, '3/5', this)" class="warmup-q1 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/5</button>
+                                    <button onclick="selectWarmup(1, '4/5', this)" class="warmup-q1 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">4/5</button>
+                                    <button onclick="selectWarmup(1, '3/4', this)" class="warmup-q1 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/4</button>
+                                    <button onclick="selectWarmup(1, '5/3', this)" class="warmup-q1 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">5/3</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <label class="block text-sm font-semibold text-slate-300 mb-2">Soal 2: Tentukan nilai cos A!</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectWarmup(2, '3/5', this)" class="warmup-q2 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/5</button>
+                                    <button onclick="selectWarmup(2, '4/5', this)" class="warmup-q2 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">4/5</button>
+                                    <button onclick="selectWarmup(2, '3/4', this)" class="warmup-q2 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/4</button>
+                                    <button onclick="selectWarmup(2, '5/4', this)" class="warmup-q2 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">5/4</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <label class="block text-sm font-semibold text-slate-300 mb-2">Soal 3: Hitung nilai tan A!</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectWarmup(3, '3/4', this)" class="warmup-q3 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/4</button>
+                                    <button onclick="selectWarmup(3, '4/3', this)" class="warmup-q3 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">4/3</button>
+                                    <button onclick="selectWarmup(3, '3/5', this)" class="warmup-q3 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">3/5</button>
+                                    <button onclick="selectWarmup(3, '4/5', this)" class="warmup-q3 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-indigo-800 transition-all-300">4/5</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <label class="block text-sm font-semibold text-slate-300 mb-2">Soal 4: Sebutkan rumus teorema Pythagoras!</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectWarmup(4, 'c² = a² - b²', this)" class="warmup-q4 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">c² = a² - b²</button>
+                                    <button onclick="selectWarmup(4, 'c² = a² + b²', this)" class="warmup-q4 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">c² = a² + b²</button>
+                                    <button onclick="selectWarmup(4, 'c = a + b', this)" class="warmup-q4 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">c = a + b</button>
+                                    <button onclick="selectWarmup(4, 'a² = b² + c²', this)" class="warmup-q4 px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-xl text-sm font-medium hover:border-indigo-500 hover:bg-slate-800 transition-all-300">a² = b² + c²</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-between items-center">
+                        <div id="warmup-feedback" class="text-sm font-bold text-slate-400">
+                            Belum ada jawaban yang dikirimkan.
+                        </div>
+                        <button onclick="checkWarmupAnswers()" class="px-5 py-2.5 bg-rose-600 text-white rounded-xl font-medium hover:bg-rose-700 transition-all-300 shadow-md">
+                            Periksa Jawaban Pemanasan
+                        </button>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-950/40 rounded-2xl border border-amber-500/20 flex items-start gap-3 mt-8">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Bagaimana, gampang kan? Ingat: sin adalah depan/miring, cos adalah samping/miring, dan tan adalah depan/samping. Sekarang kita siap melompat ke materi resiprokal!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="switchTab('tujuan')" class="px-5 py-2.5 border border-slate-700 text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                        </button>
+                        <button onclick="switchTab('realworld')" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            Lanjut ke Hubungan Nyata <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REAL-WORLD CONNECTION TAB -->
+            <div id="content-realworld" class="tab-content hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-emerald-950/50 text-emerald-400 border border-emerald-500/20 rounded-2xl">
+                            <i data-lucide="cable-car" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 2: Introduction & Real-World Connection</span>
+                            <h2 class="text-2xl font-bold text-white">Bahasa Rahasia Para Insinyur & Arsitek</h2>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Real World Widget -->
+                    <div class="bg-slate-950 rounded-2xl p-6 border border-slate-800 mb-6">
+                        <p class="text-sm text-slate-300 mb-6">
+                            Pernahkah kamu berpikir mengapa navigasi GPS, perancang jaringan satelit, atau arsitek jembatan membutuhkan perbandingan baru selain sin, cos, dan tan?
+                        </p>
+
+                        <div class="bg-slate-900 p-5 rounded-xl border border-indigo-500/20 mb-6 text-center">
+                            <h4 class="font-bold text-white text-md mb-2">Simulasi Beban Jembatan Struktur Kabel (Tension Load)</h4>
+                            <p class="text-xs text-slate-400 max-w-lg mx-auto mb-4">
+                                Saat menghitung tegangan tali (tension), variabel sudut berada di bawah pecahan (penyebut). 
+                            </p>
+                            <div class="inline-block py-3 px-6 bg-slate-950 border border-indigo-500/30 rounded-xl mb-4">
+                                <span class="text-xs text-slate-400 block mb-1">Rumus Gaya Tegangan Fisika:</span>
+                                <span class="text-lg font-mono text-indigo-400 font-bold">Gaya = Berat / cos(A)</span>
+                            </div>
+                            <p class="text-xs text-slate-300">
+                                Di dalam lembar komputasi pemrograman, menulis pecahan <span class="text-indigo-400 font-mono">1/cos(A)</span> berulang-ulang sangat rawan kesalahan. Para ilmuwan menyingkatnya dengan fungsi resiprokal:
+                            </p>
+                            <div class="mt-4 inline-flex items-center gap-4 bg-indigo-950/50 py-2 px-4 rounded-xl border border-indigo-500/30">
+                                <span class="font-mono text-slate-400">Gaya = Berat * 1/cos(A)</span>
+                                <span class="text-emerald-400">&rarr;</span>
+                                <span class="font-bold font-mono text-emerald-400">Gaya = Berat * sec(A)</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Mini-Q -->
+                        <div class="bg-indigo-950/20 rounded-xl p-4 border border-indigo-500/20">
+                            <p class="text-sm font-semibold text-slate-200 mb-3 flex items-center gap-2">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-indigo-400"></i>
+                                Jika kamu merancang radar pemancar sinyal nirkabel dan harus menghitung 1/sin(A) berulang kali di komputer, singkatan apa yang akan kamu gunakan agar kode pemrogramannya lebih bersih?
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="answerRealWorld('sec(A)')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-sm hover:bg-slate-800 transition-all-300">sec(A)</button>
+                                <button onclick="answerRealWorld('csc(A)')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-sm hover:bg-slate-800 transition-all-300">csc(A)</button>
+                                <button onclick="answerRealWorld('cot(A)')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-sm hover:bg-slate-800 transition-all-300">cot(A)</button>
+                            </div>
+                            <p id="realworld-answer-feedback" class="text-sm font-medium mt-3 text-emerald-400 hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-50/10 rounded-2xl border border-amber-500/20 flex items-start gap-3 mt-8">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Hans, pernah terpikir tidak kenapa navigasi GPS atau arsitek butuh lebih dari sekadar sin, cos, dan tan? Terkadang dalam perhitungan teknik yang rumit, variabelnya ada di penyebut (bawah), sehingga para ilmuwan menciptakan singkatan baru yaitu sec, cosec, dan cot agar perhitungan fungsi gelombang radio atau struktur jembatan jadi lebih sederhana. Hari ini kita akan belajar bahasa 'pro' para insinyur ini!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="switchTab('warmup')" class="px-5 py-2.5 border border-slate-700 text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                        </button>
+                        <button onclick="switchTab('concept')" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            Mulai Belajar Konsep <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONCEPT INTRODUCTION TAB -->
+            <div id="content-concept" class="tab-content hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-amber-950/50 text-amber-400 border border-amber-500/20 rounded-2xl">
+                            <i data-lucide="layers" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Bagian 3: Concept & Strategy</span>
+                            <h2 class="text-2xl font-bold text-white">Rumus Kebalikan (Resiprokal) & Identitas</h2>
+                        </div>
+                    </div>
+
+                    <!-- Resiprokal Definition Matrix -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div onclick="selectConceptNode('csc')" id="node-csc" class="cursor-pointer border-2 border-indigo-500/20 hover:border-yellow-500 bg-slate-950 p-4 rounded-xl text-center transition-all-300 transform hover:scale-[1.02]">
+                            <span class="text-xs font-bold uppercase text-indigo-400">Pasangan 1</span>
+                            <h4 class="text-xl font-bold mt-1 text-white">Cosecant (csc)</h4>
+                            <p class="text-lg font-semibold text-yellow-400 my-2">csc x = 1/sin x</p>
+                            <span class="text-[10px] text-slate-400 block">Trik Hafalan: Huruf 'c' berpasangan dengan 's' (Cosec &harr; Sin)</span>
+                        </div>
+
+                        <div onclick="selectConceptNode('sec')" id="node-sec" class="cursor-pointer border-2 border-indigo-500/20 hover:border-yellow-500 bg-slate-950 p-4 rounded-xl text-center transition-all-300 transform hover:scale-[1.02]">
+                            <span class="text-xs font-bold uppercase text-indigo-400">Pasangan 2</span>
+                            <h4 class="text-xl font-bold mt-1 text-white">Secant (sec)</h4>
+                            <p class="text-lg font-semibold text-yellow-400 my-2">sec x = 1/cos x</p>
+                            <span class="text-[10px] text-slate-400 block">Trik Hafalan: Huruf 's' berpasangan dengan 'c' (Sec &harr; Cos)</span>
+                        </div>
+
+                        <div onclick="selectConceptNode('cot')" id="node-cot" class="cursor-pointer border-2 border-indigo-500/20 hover:border-yellow-500 bg-slate-950 p-4 rounded-xl text-center transition-all-300 transform hover:scale-[1.02]">
+                            <span class="text-xs font-bold uppercase text-indigo-400">Pasangan 3</span>
+                            <h4 class="text-xl font-bold mt-1 text-white">Cotangent (cot)</h4>
+                            <p class="text-lg font-semibold text-yellow-400 my-2">cot x = 1/tan x</p>
+                            <span class="text-[10px] text-slate-400 block">Trik Hafalan: Cotangent berpasangan dengan Tangent (Cot &harr; Tan)</span>
+                        </div>
+                    </div>
+
+                    <!-- Pythagoras Identity Box -->
+                    <div class="bg-indigo-950/40 rounded-2xl p-6 border border-indigo-500/20 mb-6">
+                        <h4 class="text-md font-bold text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="text-emerald-400"></i>
+                            Ibu dari Semua Identitas (Identitas Pythagoras)
+                        </h4>
+                        <p class="text-sm text-slate-300 mb-4">
+                            Dari teorema Pythagoras segitiga siku-siku, kita tahu bahwa: <strong class="text-white font-mono">sin² A + cos² A = 1</strong>.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-400 block mb-1">Jika kita bagi semua sisi dengan cos² A:</span>
+                                    
+                                    <!-- Beautiful Visual Fraction (Stacked) -->
+                                    <div class="flex items-center gap-2 font-mono text-sm text-slate-200 my-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800/80 w-fit">
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">sin² A</span>
+                                            <span class="px-1.5 pt-0.5 text-center">cos² A</span>
+                                        </div>
+                                        <span>+</span>
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">cos² A</span>
+                                            <span class="px-1.5 pt-0.5 text-center">cos² A</span>
+                                        </div>
+                                        <span>=</span>
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">1</span>
+                                            <span class="px-1.5 pt-0.5 text-center">cos² A</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-emerald-400 font-mono mt-1">&rarr; tan² A + 1 = sec² A</p>
+                            </div>
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-400 block mb-1">Jika kita bagi semua sisi dengan sin² A:</span>
+                                    
+                                    <!-- Beautiful Visual Fraction (Stacked) -->
+                                    <div class="flex items-center gap-2 font-mono text-sm text-slate-200 my-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800/80 w-fit">
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">sin² A</span>
+                                            <span class="px-1.5 pt-0.5 text-center">sin² A</span>
+                                        </div>
+                                        <span>+</span>
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">cos² A</span>
+                                            <span class="px-1.5 pt-0.5 text-center">sin² A</span>
+                                        </div>
+                                        <span>=</span>
+                                        <div class="inline-flex flex-col items-center">
+                                            <span class="border-b border-slate-500 px-1.5 pb-0.5 text-center">1</span>
+                                            <span class="px-1.5 pt-0.5 text-center">sin² A</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-emerald-400 font-mono mt-1">&rarr; 1 + cot² A = csc² A</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-50/10 rounded-2xl border border-amber-500/20 flex items-start gap-3 mt-8">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Oke Hans, kuncinya satu: Resiprokal (Kebalikan). Cosecant adalah kebalikan Sin, Secant adalah kebalikan Cos, dan Cotangent adalah kebalikan Tan. Ingat triknya: Huruf 'S' pasangannya 'c' (Sin ke Cosec) dan huruf 'C' pasangannya 'S' (Cos ke Sec). Sekarang perhatikan rumus sin² x + cos² x = 1. Ini adalah 'Ibu dari semua identitas'. Jika kita bagi semua dengan sin² x atau cos² x, kita akan dapat rumus baru. Mari kita coba turunkan bersama!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="switchTab('realworld')" class="px-5 py-2.5 border border-slate-700 text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                        </button>
+                        <button onclick="switchTab('guided')" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            Lanjut ke Latihan Terbimbing <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDED PRACTICE TAB -->
+            <div id="content-guided" class="tab-content hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-purple-50 text-purple-600 rounded-2xl">
+                            <i data-lucide="compass" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Bagian 4: Guided Practice</span>
+                            <h2 class="text-2xl font-bold text-white">Penyelesaian Kasus Bersama (15 Menit)</h2>
+                        </div>
+                    </div>
+
+                    <!-- Case Study Info -->
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 mb-6">
+                        <h4 class="text-md font-bold text-white mb-2">Kasus: Jika diketahui nilai sec x = 13/5</h4>
+                        <p class="text-xs text-slate-400 mb-4">Mari kita cari semua nilai perbandingan lainnya. Karena sec x adalah kebalikan dari cos x, maka sec x = Miring/Samping = 13/5.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- Visual Segitiga -->
+                            <div class="md:col-span-4 bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col items-center">
+                                <svg width="150" height="150" viewBox="0 0 150 150">
+                                    <polygon points="20,20 20,120 120,120" fill="none" stroke="#818cf8" stroke-width="4" />
+                                    <!-- Angle indicator -->
+                                    <path d="M 100,120 A 20,20 0 0 0 120,120" fill="none" stroke="#f59e0b" stroke-width="3" />
+                                    <text x="5" y="75" fill="#f8fafc" font-size="12" font-weight="bold">depan = ?</text>
+                                    <text x="50" y="135" fill="#f8fafc" font-size="12" font-weight="bold">samping = 5</text>
+                                    <text x="80" y="65" fill="#f8fafc" font-size="12" font-weight="bold" transform="rotate(-45, 80, 65)">miring = 13</text>
+                                </svg>
+                            </div>
+
+                            <!-- Interactive Input -->
+                            <div class="md:col-span-8 space-y-4">
+                                <div class="p-4 bg-slate-900 rounded-xl border border-slate-800">
+                                    <label class="block text-xs font-semibold text-slate-400 mb-2">Langkah 1: Berapakah sisi depan segitiga menggunakan teorema Pythagoras?</label>
+                                    <div class="flex items-center gap-2">
+                                        <input id="guided-depan-ans" type="number" placeholder="..." class="w-24 px-3 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-lg text-sm text-center focus:ring-1 focus:ring-indigo-500">
+                                        <button onclick="checkGuidedStep(1)" class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                                        <button onclick="showGuidedHint(1)" class="px-3 py-1.5 border border-slate-700 text-slate-300 text-xs font-semibold rounded-lg">Bantuan</button>
+                                    </div>
+                                    <p id="guided-feedback-1" class="text-xs mt-2 font-semibold hidden"></p>
+                                </div>
+
+                                <div class="p-4 bg-slate-900 rounded-xl border border-slate-800">
+                                    <label class="block text-xs font-semibold text-slate-400 mb-2">Langkah 2: Tentukan nilai dari csc x!</label>
+                                    <div class="flex items-center gap-2">
+                                        <input id="guided-csc-num" type="number" placeholder="Pembilang" class="w-24 px-3 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-lg text-xs text-center">
+                                        <span class="text-slate-500">/</span>
+                                        <input id="guided-csc-den" type="number" placeholder="Penyebut" class="w-24 px-3 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-lg text-xs text-center">
+                                        <button onclick="checkGuidedStep(2)" class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                                    </div>
+                                    <p id="guided-feedback-2" class="text-xs mt-2 font-semibold hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Identity verification box -->
+                    <div class="p-4 bg-slate-950 rounded-xl border border-slate-800">
+                        <h4 class="font-bold text-white text-sm mb-2">Langkah 3: Pembuktian Identitas tan² x + 1 = sec² x</h4>
+                        <p class="text-xs text-slate-400 mb-3">Mari kita masukkan nilai perbandingan yang kita punya (tan x = 12/5 dan sec x = 13/5):</p>
+                        <div class="p-3 bg-slate-900 rounded-lg text-xs font-mono text-slate-300 space-y-1">
+                            <div>Ruas Kiri: tan² x + 1 = (12/5)² + 1 = 144/25 + 25/25 = 169/25</div>
+                            <div>Ruas Kanan: sec² x = (13/5)² = 169/25</div>
+                            <div class="text-emerald-400 font-semibold font-sans mt-2">Terbukti: Ruas Kiri = Ruas Kanan!</div>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-50/10 rounded-2xl border border-amber-500/20 flex items-start gap-3 mt-8">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Mari kita coba soal ini di papan tulis bersama. Jika diketahui sec x = 13/5, bisakah kita gambar segitiganya? Ingat, sec adalah kebalikan cos (Samping/Miring), berarti sec adalah Miring/Samping. Yuk, kita cari sisi depan pakai Pythagoras, lalu tulis semua 5 perbandingan lainnya! Setelah itu, coba kita buktikan apakah (tan² x + 1) benar-benar sama dengan sec² x."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="switchTab('concept')" class="px-5 py-2.5 border border-slate-700 text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                        </button>
+                        <button onclick="switchTab('independent')" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            Lanjut ke Latihan Mandiri <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INDEPENDENT PRACTICE & PR TAB -->
+            <div id="content-independent" class="tab-content hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-3 bg-indigo-950 text-indigo-400 border border-indigo-500/20 rounded-2xl">
+                            <i data-lucide="award" class="w-8 h-8"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 5: Latihan Mandiri & Pekerjaan Rumah</span>
+                            <h2 class="text-2xl font-bold text-white">Uji Pemahaman & Pemecahan Masalah</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-300 mb-6">Silakan pilih kategori latihan soal di bawah ini untuk memulai latihan mandiri secara interaktif.</p>
+
+                    <!-- Nested Tab Buttons inside Latihan Mandiri -->
+                    <div class="flex flex-wrap border-b border-slate-800 mb-6 gap-1">
+                        <button onclick="switchIndSubTab('tantangan')" id="ind-subtab-tantangan" class="ind-sub-btn px-4 py-2.5 text-sm font-semibold text-indigo-400 border-b-2 border-indigo-500 flex items-center gap-2 transition-all-300">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Tantangan Kelas
+                        </button>
+                        <button onclick="switchIndSubTab('sedang')" id="ind-subtab-sedang" class="ind-sub-btn px-4 py-2.5 text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-slate-300 flex items-center gap-2 transition-all-300">
+                            <i data-lucide="star" class="w-4 h-4"></i> Tingkat Sedang (PR)
+                        </button>
+                        <button onclick="switchIndSubTab('sulit')" id="ind-subtab-sulit" class="ind-sub-btn px-4 py-2.5 text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-slate-300 flex items-center gap-2 transition-all-300">
+                            <i data-lucide="flame" class="w-4 h-4"></i> Tingkat Sulit (PR)
+                        </button>
+                    </div>
+
+                    <!-- AREA SUBTAB 1: TANTANGAN KELAS (INDEPENDENT PRACTICE) -->
+                    <div id="ind-area-tantangan" class="ind-area-content block space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <button onclick="activeIndTask(1)" id="btn-ind-1" class="ind-task-btn p-4 rounded-xl border-2 border-indigo-500 bg-indigo-950/40 text-left transition-all-300">
+                                <span class="text-xs font-bold text-indigo-400">TANTANGAN 1</span>
+                                <h5 class="font-bold text-slate-200 text-sm mt-1">Penyederhanaan Ekspresi (sin x)(cot x)</h5>
+                            </button>
+                            <button onclick="activeIndTask(2)" id="btn-ind-2" class="ind-task-btn p-4 rounded-xl border border-slate-800 text-left hover:bg-slate-800/50 transition-all-300">
+                                <span class="text-xs font-bold text-slate-500">TANTANGAN 2</span>
+                                <h5 class="font-bold text-slate-200 text-sm mt-1">Jika csc x = 2, Cari sin² x + cos² x</h5>
+                            </button>
+                        </div>
+
+                        <!-- Task 1 Content -->
+                        <div id="ind-task-1" class="ind-task-content block bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                            <h4 class="font-bold text-white mb-2">Tantangan 1: Sederhanakan bentuk (sin x)(cot x)</h4>
+                            <p class="text-xs text-slate-400 mb-4">Tips: Tulis cot x dalam bentuk pecahan cos x / sin x, lalu kalikan!</p>
+                            
+                            <div class="space-y-3">
+                                <label class="block text-sm font-medium text-slate-300">Pilih Jawaban:</label>
+                                <div class="flex flex-col gap-2">
+                                    <button onclick="checkIndAnswer(1, 'cos x', this)" class="ans-opt-1 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">A. cos x</button>
+                                    <button onclick="checkIndAnswer(1, 'sin x', this)" class="ans-opt-1 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">B. sin x</button>
+                                    <button onclick="checkIndAnswer(1, 'tan x', this)" class="ans-opt-1 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">C. tan x</button>
+                                </div>
+                                <div id="ind-feedback-1" class="p-3 bg-emerald-950/40 text-emerald-400 text-sm font-medium rounded-xl border border-emerald-500/20 hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- Task 2 Content -->
+                        <div id="ind-task-2" class="ind-task-content hidden bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                            <h4 class="font-bold text-white mb-2">Tantangan 2: Jika csc x = 2, berapakah nilai dari sin² x + cos² x?</h4>
+                            <p class="text-xs text-slate-400 mb-4">Tips: Gunakan "Ibu dari semua Identitas" yang baru saja kita pelajari!</p>
+                            
+                            <div class="space-y-3">
+                                <label class="block text-sm font-medium text-slate-300">Pilih Jawaban:</label>
+                                <div class="flex flex-col gap-2">
+                                    <button onclick="checkIndAnswer(2, '2', this)" class="ans-opt-2 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">A. 2</button>
+                                    <button onclick="checkIndAnswer(2, '1', this)" class="ans-opt-2 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">B. 1</button>
+                                    <button onclick="checkIndAnswer(2, '1/4', this)" class="ans-opt-2 p-3 bg-slate-900 border border-slate-800 rounded-xl text-left text-sm hover:border-indigo-500 transition-all-300">C. 1/4</button>
+                                </div>
+                                <div id="ind-feedback-2" class="p-3 bg-emerald-950/40 text-emerald-400 text-sm font-medium rounded-xl border border-emerald-500/20 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AREA SUBTAB 2: SOAL TINGKAT SEDANG (PR SEDANG) -->
+                    <div id="ind-area-sedang" class="ind-area-content hidden space-y-6">
+                        <!-- Q1 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800">
+                            <p class="text-sm font-semibold text-slate-200">1. Jika sin x = 3/5, hitunglah nilai dari csc x + cot x!</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <input id="hw-m-q1-ans" type="number" placeholder="Jawaban akhir" class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-sm w-44 focus:ring-1 focus:ring-indigo-500 text-white">
+                                <button onclick="checkHWAnswer('m1')" class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                            </div>
+                            <div id="hw-m-q1-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800">
+                            <p class="text-sm font-semibold text-slate-200">2. Sederhanakan ekspresi trigonometri berikut: cos x * tan x</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('m2', 'sin x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">sin x</button>
+                                <button onclick="checkHWAnswer('m2', 'cos x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">cos x</button>
+                                <button onclick="checkHWAnswer('m2', 'tan x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">tan x</button>
+                            </div>
+                            <div id="hw-m-q2-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800">
+                            <p class="text-sm font-semibold text-slate-200">3. Jika tan A = 1, tentukan nilai dari sec² A!</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <input id="hw-m-q3-ans" type="number" placeholder="..." class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-sm w-36 focus:ring-1 focus:ring-indigo-500 text-white">
+                                <button onclick="checkHWAnswer('m3')" class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                            </div>
+                            <div id="hw-m-q3-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800">
+                            <p class="text-sm font-semibold text-slate-200">4. Buktikan kebenaran: (1 - cos² x) * csc² x = ...</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('m4', '1')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">Nilai Akhir = 1</button>
+                                <button onclick="checkHWAnswer('m4', '0')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">Nilai Akhir = 0</button>
+                            </div>
+                            <div id="hw-m-q4-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- AREA SUBTAB 3: SOAL TINGKAT SULIT (PR SULIT) -->
+                    <div id="ind-area-sulit" class="ind-area-content hidden space-y-6">
+                        <!-- Q1 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800">
+                            <p class="text-sm font-semibold text-slate-200">1. Buktikan identitas berikut: (sec x - tan x)(sec x + tan x) = ...</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('h1', '1')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">Nilai Akhir = 1 (Terbukti)</button>
+                                <button onclick="checkHWAnswer('h1', '0')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">Nilai Akhir = 0 (Salah)</button>
+                            </div>
+                            <div id="hw-h-q1-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-100/10">
+                            <p class="text-sm font-semibold text-slate-200">2. Jika csc x = 2 dan x berada di kuadran I, hitung nilai dari cot² x!</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <input id="hw-h-q2-ans" type="number" placeholder="..." class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-sm w-44 focus:ring-1 focus:ring-indigo-500 text-white">
+                                <button onclick="checkHWAnswer('h2')" class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                            </div>
+                            <div id="hw-h-q2-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-100/10">
+                            <p class="text-sm font-semibold text-slate-200">3. Sederhanakan bentuk: (sin x / tan x) + (cos x / cot x)</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('h3', 'cos x + sin x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">cos x + sin x</button>
+                                <button onclick="checkHWAnswer('h3', 'sin x - cos x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">sin x - cos x</button>
+                            </div>
+                            <div id="hw-h-q3-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-100/10">
+                            <p class="text-sm font-semibold text-slate-200">4. Tentukan nilai x jika sec x = csc x untuk 0 &lt; x &lt; 90 derajat!</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <input id="hw-h-q4-ans" type="number" placeholder="Derajat" class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-sm w-36 focus:ring-1 focus:ring-indigo-500 text-white"> <span class="text-sm font-bold text-slate-400">derajat</span>
+                                <button onclick="checkHWAnswer('h4')" class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Periksa</button>
+                            </div>
+                            <div id="hw-h-q4-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-100/10">
+                            <p class="text-sm font-semibold text-slate-200">5. Buktikan identitas berikut: 1/(1 + sin x) + 1/(1 - sin x) = ...</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('h5', '2 sec² x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">2 sec² x (Terbukti)</button>
+                                <button onclick="checkHWAnswer('h5', '2 csc² x')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">2 csc² x (Salah)</button>
+                            </div>
+                            <div id="hw-h-q5-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Q6 -->
+                        <div class="p-5 bg-slate-950 rounded-2xl border border-slate-100/10">
+                            <p class="text-sm font-semibold text-slate-200">6. Jika sin x + cos x = p, nyatakan sec x + csc x dalam bentuk p!</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button onclick="checkHWAnswer('h6', '2p / (p² - 1)')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">2p / (p² - 1)</button>
+                                <button onclick="checkHWAnswer('h6', 'p / (p² + 1)')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-xs font-semibold hover:border-indigo-500">p / (p² + 1)</button>
+                            </div>
+                            <div id="hw-h-q6-feedback" class="text-xs mt-2 font-semibold hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Parent Report Generator Section -->
+                    <div class="mt-12 bg-slate-950 text-slate-100 rounded-2xl p-6 border border-slate-800">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg">
+                                <i data-lucide="bell" class="w-5 h-5"></i>
+                            </span>
+                            <h3 class="font-bold text-lg">Catatan Orang Tua & Laporan Kemajuan</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Fitur ini membantu mengirimkan performa pengerjaan Hans hari ini kepada orang tua secara instan sebagai laporan pemantauan belajar mandiri.</p>
+                        
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 mb-4">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pesan Pembelajaran Hans</h4>
+                            <p class="text-sm italic text-slate-200 mt-2">
+                                "Hari ini Hans belajar tentang fungsi kebalikan trigonometri (Sec, Cosec, Cot) dan cara membuktikan identitas matematika. Materi ini cukup menantang karena membutuhkan logika aljabar yang kuat, namun Hans menunjukkan progres yang baik dalam manipulasi rumus. Mohon diingatkan untuk mencoba latihan soal yang tersedia."
+                            </p>
+                        </div>
+                        <button onclick="downloadReport()" class="px-4 py-2.5 bg-indigo-600 text-white font-medium text-xs rounded-xl hover:bg-indigo-700 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Simpan Laporan Belajar Hans
+                        </button>
+                    </div>
+
+                    <!-- Teacher Script Box -->
+                    <div class="p-4 bg-amber-50/10 rounded-2xl border border-amber-500/20 flex items-start gap-3 mt-8">
+                        <span class="text-2xl mt-1">👩‍🏫</span>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800">Skrip Guru</h5>
+                            <p class="text-sm italic text-slate-300 mt-1">
+                                "Luar biasa Hans! Hari ini kamu sudah beralih dari sekadar sin-cos-tan ke level pro dengan sec, cosec, dan cot. Kamu juga sudah berhasil membuktikan identitas Pythagoras. Ingat, matematika itu seperti puzzle, cari bagian yang bisa saling menghilangkan! Sampai jumpa di sesi berikutnya!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button onclick="switchTab('guided')" class="px-5 py-2.5 border border-slate-700 text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-800 transition-all-300 flex items-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-auto py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            &copy; 2026 Algonova Learning Platform. Dibuat khusus untuk Pembelajaran Hans.
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Application State Management
+        let appState = {
+            completedWarmups: 0,
+            warmupAnswers: {},
+            tabProgress: {
+                tujuan: 15,
+                warmup: 30,
+                realworld: 45,
+                concept: 65,
+                guided: 85,
+                independent: 100
+            }
+        };
+
+        // Navigation Tab Switching
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            // Show target
+            const targetEl = document.getElementById(`content-${tabId}`);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            // Reset navigation tab states
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-slate-100');
+            });
+            // Highlight current tab
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-slate-100');
+                activeBtn.classList.add('bg-indigo-600', 'text-white');
+            }
+
+            // Update Progress UI
+            const progressVal = appState.tabProgress[tabId] || 15;
+            document.getElementById('sidebar-progress').style.width = `${progressVal}%`;
+            document.getElementById('sidebar-progress-text').innerText = `${progressVal}% Selesai`;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Sub-Tab Navigation for Independent Practice (Tantangan / Sedang / Sulit)
+        function switchIndSubTab(subTabId) {
+            // Hide all sub tab contents
+            document.querySelectorAll('.ind-area-content').forEach(el => el.classList.add('hidden'));
+            
+            // Show target
+            const targetEl = document.getElementById(`ind-area-${subTabId}`);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            // Reset nav styles
+            document.querySelectorAll('.ind-sub-btn').forEach(btn => {
+                btn.classList.remove('text-indigo-400', 'border-indigo-500');
+                btn.classList.add('text-slate-500', 'border-transparent');
+            });
+
+            // Highlight current
+            const activeBtn = document.getElementById(`ind-subtab-${subTabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-indigo-400', 'border-indigo-500');
+                activeBtn.classList.remove('text-slate-500', 'border-transparent');
+            }
+        }
+
+        // --- Diagnostic Warm-up Quiz ---
+        function selectWarmup(questionNum, val, element) {
+            appState.warmupAnswers[questionNum] = val;
+            
+            // Toggle highlight styling classes
+            document.querySelectorAll(`.warmup-q${questionNum}`).forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                btn.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+            });
+            element.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+            element.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        }
+
+        function checkWarmupAnswers() {
+            const answers = {
+                1: '3/5',
+                2: '4/5',
+                3: '3/4',
+                4: 'c² = a² + b²'
+            };
+            
+            let correctCount = 0;
+            for (let q in answers) {
+                if (appState.warmupAnswers[q] === answers[q]) {
+                    correctCount++;
+                }
+            }
+
+            const feedback = document.getElementById('warmup-feedback');
+            feedback.classList.remove('text-slate-400', 'text-emerald-400', 'text-rose-400');
+            
+            if (Object.keys(appState.warmupAnswers).length < 4) {
+                feedback.innerText = "Selesaikan keempat pertanyaan pemanasan terlebih dahulu!";
+                feedback.classList.add('text-rose-400');
+                return;
+            }
+
+            if (correctCount >= 3) {
+                feedback.innerHTML = `Luar biasa Hans! Kamu menjawab ${correctCount} dari 4 soal pemanasan dengan benar 🎉`;
+                feedback.classList.add('text-emerald-400');
+            } else {
+                feedback.innerHTML = `Ayo coba ingat kembali! Kamu berhasil menjawab ${correctCount} dari 4 soal dengan benar.`;
+                feedback.classList.add('text-rose-400');
+            }
+        }
+
+        // --- Introduction Real World Connection ---
+        function answerRealWorld(answer) {
+            const el = document.getElementById('realworld-answer-feedback');
+            el.classList.remove('hidden');
+            if (answer === 'csc(A)') {
+                el.innerHTML = `⭐ <strong>Tepat sekali, Hans!</strong> csc(A) adalah singkatan dari 1/sin(A). Dengan menggunakannya, penulisan rumus fungsi gelombang radio atau radar menjadi jauh lebih ringkas!`;
+            } else {
+                el.innerHTML = `❌ Kurang tepat. Ingat bahwa 1/sin(A) disingkat menjadi <strong>csc(A)</strong> (Cosecant), sedangkan sec(A) adalah 1/cos(A).`;
+            }
+        }
+
+        // --- Concept Node Selections ---
+        function selectConceptNode(nodeId) {
+            document.querySelectorAll('#node-csc, #node-sec, #node-cot').forEach(el => {
+                el.classList.remove('border-yellow-500', 'bg-slate-900');
+            });
+            document.getElementById(`node-${nodeId}`).classList.add('border-yellow-500', 'bg-slate-900');
+
+            const title = document.getElementById('concept-title');
+            const desc = document.getElementById('concept-desc');
+
+            if (nodeId === 'csc') {
+                title.innerText = "Rahasia Cosecant (csc)";
+                desc.innerHTML = "Cosecant adalah kebalikan dari fungsi Sinus. Hubungannya adalah csc x = 1/sin x. Pada segitiga siku-siku, jika sin x = depan/miring, maka csc x = miring/depan.";
+            } else if (nodeId === 'sec') {
+                title.innerText = "Rahasia Secant (sec)";
+                desc.innerHTML = "Secant adalah kebalikan dari fungsi Cosinus. Hubungannya adalah sec x = 1/cos x. Pada segitiga siku-siku, jika cos x = samping/miring, maka sec x = miring/samping.";
+            } else if (nodeId === 'cot') {
+                title.innerText = "Rahasia Cotangent (cot)";
+                desc.innerHTML = "Cotangent adalah kebalikan dari fungsi Tangent. Hubungannya adalah cot x = 1/tan x atau cot x = cos x / sin x. Pada segitiga siku-siku, jika tan x = depan/samping, maka cot x = samping/depan.";
+            }
+        }
+
+        // --- Guided Step Checker ---
+        function checkGuidedStep(step) {
+            if (step === 1) {
+                const val = parseInt(document.getElementById('guided-depan-ans').value);
+                const feedback = document.getElementById('guided-feedback-1');
+                feedback.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (val === 12) {
+                    feedback.innerText = "Hebat! Sisi depan benar yaitu 12 (karena akar dari 169 - 25 = akar 144 = 12).";
+                    feedback.classList.add('text-emerald-400');
+                } else {
+                    feedback.innerText = "Belum tepat. Gunakan rumus: depan = akar(miring² - samping²). Coba hitung kembali!";
+                    feedback.classList.add('text-rose-400');
+                }
+            } else if (step === 2) {
+                const num = parseInt(document.getElementById('guided-csc-num').value);
+                const den = parseInt(document.getElementById('guided-csc-den').value);
+                const feedback = document.getElementById('guided-feedback-2');
+                feedback.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (num === 13 && den === 12) {
+                    feedback.innerText = "Betul sekali! csc x adalah Miring/Depan = 13/12.";
+                    feedback.classList.add('text-emerald-400');
+                } else {
+                    feedback.innerText = "Salah. Ingat csc x adalah kebalikan dari sin x (Miring/Depan). Sisi miring = 13, sisi depan = 12.";
+                    feedback.classList.add('text-rose-400');
+                }
+            }
+        }
+
+        // Hint helper
+        function showGuidedHint(step) {
+            if (step === 1) {
+                const feedback = document.getElementById('guided-feedback-1');
+                feedback.classList.remove('hidden', 'text-rose-400');
+                feedback.classList.add('text-emerald-400');
+                feedback.innerText = "Petunjuk: Cari akar dari (13² - 5²) yaitu akar dari (169 - 25).";
+            }
+        }
+
+        // --- Independent Practice Actions ---
+        function activeIndTask(num) {
+            document.querySelectorAll('.ind-task-content').forEach(el => el.classList.add('hidden'));
+            
+            const targetEl = document.getElementById(`ind-task-${num}`);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.ind-task-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-950/40');
+                btn.classList.add('border-slate-800');
+                btn.querySelector('span').classList.remove('text-indigo-400');
+                btn.querySelector('span').classList.add('text-slate-500');
+            });
+
+            const activeBtn = document.getElementById(`btn-ind-${num}`);
+            activeBtn.classList.remove('border-slate-800');
+            activeBtn.classList.add('border-indigo-500', 'bg-indigo-950/40');
+            activeBtn.querySelector('span').classList.remove('text-slate-500');
+            activeBtn.querySelector('span').classList.add('text-indigo-400');
+        }
+
+        function checkIndAnswer(task, ans, element) {
+            if (task === 1) {
+                document.querySelectorAll('.ans-opt-1').forEach(btn => {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-950/40');
+                });
+                element.classList.add('border-emerald-500', 'bg-emerald-950/40');
+                
+                const el = document.getElementById('ind-feedback-1');
+                el.classList.remove('hidden');
+                if (ans === 'cos x') {
+                    el.innerHTML = "✅ <strong>Sempurna Hans!</strong> (sin x)(cot x) = sin x * (cos x / sin x). Nilai sin x di pembilang dan penyebut saling meniadakan, menyisakan <strong>cos x</strong>.";
+                } else {
+                    el.innerHTML = "❌ Kurang tepat. Coba ubah cot x menjadi cos x / sin x terlebih dahulu.";
+                }
+            } else if (task === 2) {
+                document.querySelectorAll('.ans-opt-2').forEach(btn => {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-950/40');
+                });
+                element.classList.add('border-emerald-500', 'bg-emerald-950/40');
+
+                const el = document.getElementById('ind-feedback-2');
+                el.classList.remove('hidden');
+                if (ans === '1') {
+                    el.innerHTML = "✅ <strong>Benar!</strong> Berdasarkan identitas Pythagoras, nilai dari sin² x + cos² x selalu sama dengan <strong>1</strong> untuk sudut berapapun. Nilai csc x = 2 di sini hanyalah pengecoh!";
+                } else {
+                    el.innerHTML = "❌ Hampir benar, tapi ingat identitas dasar Pythagoras!";
+                }
+            }
+        }
+
+        // --- Medium & Hard Homework/Latihan Checks ---
+        function checkHWAnswer(id, extra) {
+            // Medium Answers
+            if (id === 'm1') {
+                const val = parseInt(document.getElementById('hw-m-q1-ans').value);
+                const el = document.getElementById('hw-m-q1-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (val === 3) {
+                    el.innerHTML = "Benar! Nilai csc x + cot x adalah 3. (Penjelasan: csc x = 5/3, cot x = 4/3. Jumlahnya 9/3 = 3).";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Cari dulu sisi samping segitiga (4), lalu hitung csc x (5/3) and cot x (4/3).";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'm2') {
+                const el = document.getElementById('hw-m-q2-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === 'sin x') {
+                    el.innerHTML = "Tepat sekali! cos x * tan x = cos x * (sin x / cos x) = sin x.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Kurang tepat. Ingat bahwa tan x = sin x / cos x.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'm3') {
+                const val = parseInt(document.getElementById('hw-m-q3-ans').value);
+                const el = document.getElementById('hw-m-q3-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (val === 2) {
+                    el.innerHTML = "Betul! sec² A = tan² A + 1 = 1² + 1 = 2.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Gunakan rumus identitas: sec² A = tan² A + 1.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'm4') {
+                const el = document.getElementById('hw-m-q4-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === '1') {
+                    el.innerHTML = "Tepat! (1 - cos² x) * csc² x = sin² x * (1 / sin² x) = 1.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Ingat bahwa 1 - cos² x = sin² x, dan csc² x = 1/sin² x.";
+                    el.classList.add('text-rose-400');
+                }
+            }
+            
+            // Hard Answers
+            if (id === 'h1') {
+                const el = document.getElementById('hw-h-q1-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === '1') {
+                    el.innerHTML = "Benar! Bentuk perkalian ini menghasilkan sec² x - tan² x yang bernilai 1 berdasarkan identitas Pythagoras.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Perkalian (a - b)(a + b) adalah a² - b².";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'h2') {
+                const val = parseInt(document.getElementById('hw-h-q2-ans').value);
+                const el = document.getElementById('hw-h-q2-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (val === 3) {
+                    el.innerHTML = "Hebat! cot² x = csc² x - 1 = 2² - 1 = 3.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Kurang tepat. Gunakan identitas: 1 + cot² x = csc² x.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'h3') {
+                const el = document.getElementById('hw-h-q3-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === 'cos x + sin x') {
+                    el.innerHTML = "Benar! sin x / (sin x / cos x) = cos x. Sedangkan cos x / (cos x / sin x) = sin x. Hasilnya cos x + sin x.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Kurang tepat. Sederhanakan masing-masing bagian pecahan terlebih dahulu.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'h4') {
+                const val = parseInt(document.getElementById('hw-h-q4-ans').value);
+                const el = document.getElementById('hw-h-q4-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (val === 45) {
+                    el.innerHTML = "Betul! sec x = csc x artinya 1/cos x = 1/sin x, yang berarti sin x = cos x. Di kuadran I, sudut tersebut adalah 45 derajat.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Cari sudut di mana nilai sinus sama dengan nilai kosinus.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'h5') {
+                const el = document.getElementById('hw-h-q5-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === '2 sec² x') {
+                    el.innerHTML = "Sempurna! Samakan penyebut menjadi (1 - sin² x) = cos² x. Pembilangnya menjadi 1 - sin x + 1 + sin x = 2. Sehingga hasilnya 2/cos² x = 2 sec² x.";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Salah. Hitung penjumlahan pecahan aljabar tersebut dengan menyamakan penyebutnya.";
+                    el.classList.add('text-rose-400');
+                }
+            } else if (id === 'h6') {
+                const el = document.getElementById('hw-h-q6-feedback');
+                el.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+                if (extra === '2p / (p² - 1)') {
+                    el.innerHTML = "Luar biasa! sec x + csc x = (sin x + cos x)/(sin x * cos x). Dengan mengkuadratkan p, diperoleh sin x * cos x = (p² - 1)/2. Sehingga hasil akhirnya adalah 2p / (p² - 1).";
+                    el.classList.add('text-emerald-400');
+                } else {
+                    el.innerHTML = "Kurang tepat. Coba kuadratkan persamaan sin x + cos x = p untuk mendapatkan nilai (sin x * cos x).";
+                    el.classList.add('text-rose-400');
+                }
+            }
+        }
+
+        // --- Laporan Kemajuan Belajar ---
+        function downloadReport() {
+            const reportText = `
+--------------------------------------------------
+      LAPORAN KEMAJUAN BELAJAR TRIGONOMETRI HANS
+--------------------------------------------------
+Topik Belajar : Trigonometri Lanjut & Resiprokal
+Tanggal Sesi  : 9 Juni 2026
+Siswa         : Hans
+Status        : Selesai / Completed
+
+Update Belajar Hari Ini:
+Hari ini Hans belajar tentang fungsi kebalikan trigonometri (Sec, Cosec, Cot) dan cara membuktikan identitas matematika. Materi ini cukup menantang karena membutuhkan logika aljabar yang kuat, namun Hans menunjukkan progres yang baik dalam manipulasi rumus.
+
+Terima kasih telah belajar bersama Algonova Learning.
+--------------------------------------------------
+            `;
+            
+            const element = document.createElement("a");
+            const file = new Blob([reportText], {type: 'text/plain'});
+            element.href = URL.createObjectURL(file);
+            element.download = `Laporan_Belajar_Trigonometri_Hans_2026-06-09.txt`;
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+    </script>
+</body>
+</html>
